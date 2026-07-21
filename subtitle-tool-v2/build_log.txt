@@ -1,0 +1,21 @@
+
+> subtitle-tool@1.0.0 build C:\Users\10919\Desktop\AI\视频字幕\subtitle-tool-v2
+> tsc && vite build
+
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 71 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+api@2.10.1/node_modules/@tauri-apps/api/core.js is dynamically imported by C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/aiService.ts, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/ffmpegService.ts, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/ffmpegService.ts, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/ffmpegService.ts, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/ffmpegService.ts, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/services/ffmpegService.ts but also statically imported by C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+api@2.10.1/node_modules/@tauri-apps/api/path.js, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+plugin-dialog@2.7.0/node_modules/@tauri-apps/plugin-dialog/dist-js/index.js, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+plugin-fs@2.5.0/node_modules/@tauri-apps/plugin-fs/dist-js/index.js, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+plugin-shell@2.3.5/node_modules/@tauri-apps/plugin-shell/dist-js/index.js, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/components/DubbingPanel.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Home.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/OneClickPage.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Workspace.tsx, dynamic import will not move module into another chunk.
+
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/node_modules/.pnpm/@tauri-apps+plugin-dialog@2.7.0/node_modules/@tauri-apps/plugin-dialog/dist-js/index.js is dynamically imported by C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/components/DubbingPanel.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/components/DubbingPanel.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/components/LogoOverlay.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/BatchTaskPage.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/BatchTaskPage.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/BatchTaskPage.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Home.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Home.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/ProjectGroupPage.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Workspace.tsx but also statically imported by C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/Home.tsx, C:/Users/10919/Desktop/AI/视频字幕/subtitle-tool-v2/src/pages/OneClickPage.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.46 kB[22m[1m[22m[2m │ gzip:   0.33 kB[22m
+[2mdist/[22m[35massets/index-DVDWYtE9.css  [39m[1m[2m  5.24 kB[22m[1m[22m[2m │ gzip:   1.54 kB[22m
+[2mdist/[22m[36massets/index-BNsk0hZh.js   [39m[1m[2m  7.45 kB[22m[1m[22m[2m │ gzip:   1.98 kB[22m
+[2mdist/[22m[36massets/index-DPcGRVet.js   [39m[1m[2m364.16 kB[22m[1m[22m[2m │ gzip: 110.10 kB[22m
+[32m✓ built in 2.15s[39m

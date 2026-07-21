@@ -1,0 +1,11 @@
+<view class="empty-state">
+  <image
+    class="empty-icon"
+    src="/assets/icons/empty.png"
+    mode="aspectFit"
+    wx:if="{{icon}}"
+  />
+  <view class="empty-icon-text" wx:else>📭</view>
+  <text class="empty-message">{{message || '暂无数据'}}</text>
+  <text class="empty-description" wx:if="{{description}}">{{description}}</text>
+</view>

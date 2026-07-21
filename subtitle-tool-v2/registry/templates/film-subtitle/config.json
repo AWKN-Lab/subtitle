@@ -1,0 +1,9 @@
+{
+  "fontSize": 24,
+  "color": "#FFFF00",
+  "backgroundColor": "transparent",
+  "lineMode": "double",
+  "position": "bottom",
+  "maxLines": 2,
+  "width": 85
+}

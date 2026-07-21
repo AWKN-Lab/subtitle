@@ -1,0 +1,1 @@
+src/pages/Workspace.tsx(355,30): error TS2339: Property 'current' does not exist on type 'HTMLVideoElement'.

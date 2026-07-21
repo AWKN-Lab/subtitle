@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "material-card": "/components/material-card/material-card",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

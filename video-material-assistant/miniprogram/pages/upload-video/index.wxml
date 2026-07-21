@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="upload-area" bindtap="onChooseVideo" wx:if="{{!videoPath}}">
+    <text class="upload-icon">+</text>
+    <text class="upload-text">选择视频</text>
+  </view>
+  <view class="video-preview" wx:if="{{videoPath}}">
+    <video src="{{videoPath}}" class="preview-video"></video>
+    <view class="video-info" wx:if="{{videoInfo}}">
+      <text>时长: {{videoInfo.duration}}s</text>
+      <text>大小: {{videoInfo.size > 1048576 ? (videoInfo.size/1048576).toFixed(1) + 'MB' : (videoInfo.size/1024).toFixed(0) + 'KB'}}</text>
+    </view>
+  </view>
+  <view class="progress-bar" wx:if="{{uploading}}">
+    <progress percent="{{progress}}" activeColor="#333" stroke-width="6" />
+    <text class="progress-text">{{progress}}%</text>
+  </view>
+  <button class="submit-btn" bindtap="onUpload" disabled="{{!videoPath || uploading}}">
+    {{uploading ? '上传中...' : '开始上传'}}
+  </button>
+</view>

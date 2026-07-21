@@ -1,0 +1,49 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:else class="material-detail">
+    <view class="status-bar status-{{material.video_status}}">
+      <text>{{videoStatusText}}</text>
+    </view>
+
+    <view class="source-info">
+      <text class="source-label">来源</text>
+      <text class="source-value">{{material.source_account_name || '视频号'}}</text>
+      <text class="source-time">{{material.created_at}}</text>
+    </view>
+
+    <view class="copy-text-section">
+      <view class="section-header">
+        <text class="section-title">文案内容</text>
+        <button class="copy-btn" bindtap="onCopyText">复制</button>
+      </view>
+      <text class="copy-text">{{material.copy_text || '暂无文案'}}</text>
+    </view>
+
+    <view class="video-section">
+      <view wx:if="{{material.video_status === 'uploaded'}}" class="video-player">
+        <video src="{{videoUrl}}" controls></video>
+      </view>
+      <view wx:elif="{{canUpload}}" class="upload-entry">
+        <text class="upload-tip">视频待上传</text>
+        <button class="upload-btn" bindtap="onUploadVideo">上传视频</button>
+      </view>
+      <view wx:else class="video-pending">
+        <text>视频处理中</text>
+      </view>
+    </view>
+
+    <view class="tags-section" wx:if="{{material.tags && material.tags.length}}">
+      <text class="section-title">标签</text>
+      <view class="tag-list">
+        <text wx:for="{{material.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="bottom-actions">
+      <button class="action-btn {{material.is_favorite ? 'favorited' : ''}}" bindtap="onFavorite">
+        {{material.is_favorite ? '已收藏' : '收藏'}}
+      </button>
+    </view>
+  </view>
+</view>

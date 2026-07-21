@@ -1,0 +1,11 @@
+{
+  "current_version": "1.0.0",
+  "release_date": "2025-05-30",
+  "download_url": "https://github.com/awkn-lab/subtitle-tool/releases",
+  "changelog": [
+    "- 优化了字幕编辑器的性能",
+    "- 改进了音频同步算法",
+    "- 修复了若干已知问题"
+  ],
+  "is_mandatory": false
+}

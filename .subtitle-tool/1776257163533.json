@@ -1,0 +1,31 @@
+{
+  "projectId": "1776257163533",
+  "videoUrl": "http://asset.localhost/C%3A%5CUsers%5C10919%5CDesktop%5CAI%5C%E8%A7%86%E9%A2%91%E5%AD%97%E5%B9%95%5CVID_20260408_163317.mp4",
+  "videoName": "VID_20260408_163317.mp4",
+  "sourceVideoPath": "C:\\Users\\10919\\Desktop\\AI\\视频字幕\\VID_20260408_163317.mp4",
+  "subtitles": [],
+  "transcriptStatus": "idle",
+  "translationStatus": "idle",
+  "targetLanguage": "zh",
+  "subtitleStyle": {
+    "fontSize": 20,
+    "color": "#FFFFFF",
+    "backgroundColor": "rgba(0, 0, 0, 0.7)",
+    "position": "bottom",
+    "maxLines": 2,
+    "positionOffsetY": 0,
+    "positionOffsetX": 0,
+    "lineMode": "single",
+    "width": 85
+  },
+  "audioPath": "",
+  "logoOverlay": {
+    "enabled": false,
+    "x": 5,
+    "y": 5,
+    "width": 15,
+    "height": 10,
+    "opacity": 1
+  },
+  "savedAt": "2026-04-27T11:25:01.823Z"
+}

@@ -1,0 +1,48 @@
+{
+  "banners": [
+    {
+      "id": "banner_001",
+      "title": "🎬 新功能上线：AI智能字幕生成",
+      "image_url": "https://picsum.photos/1200/400?random=1",
+      "link_url": "https://example.com/new-feature",
+      "sort_order": 1,
+      "is_active": true,
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-12-31T23:59:59"
+    },
+    {
+      "id": "banner_002",
+      "title": "📚 教程：5分钟学会视频字幕制作",
+      "image_url": "https://picsum.photos/1200/400?random=2",
+      "link_url": "https://example.com/tutorial",
+      "sort_order": 2,
+      "is_active": true,
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-12-31T23:59:59"
+    },
+    {
+      "id": "banner_003",
+      "title": "🎉 限时活动：VIP会员特惠",
+      "image_url": "https://picsum.photos/1200/400?random=3",
+      "link_url": "https://example.com/vip-promotion",
+      "sort_order": 3,
+      "is_active": true,
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-12-31T23:59:59"
+    },
+    {
+      "id": "banner_004",
+      "title": "🌟 热门模板推荐",
+      "image_url": "https://picsum.photos/1200/400?random=4",
+      "link_url": "https://example.com/templates",
+      "sort_order": 4,
+      "is_active": true,
+      "start_time": "2026-01-01T00:00:00",
+      "end_time": "2026-12-31T23:59:59"
+    }
+  ],
+  "config": {
+    "cache_ttl_seconds": 3600,
+    "default_autoplay_duration": 5000
+  }
+}

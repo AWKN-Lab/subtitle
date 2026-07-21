@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "C:\Python314\Lib\site-packages\huggingface_hub\utils\_http.py", line 761, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/whoami-v2'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Python314\Lib\site-packages\huggingface_hub\hf_api.py", line 2081, in _inner_whoami
+    hf_raise_for_status(r)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python314\Lib\site-packages\huggingface_hub\utils\_http.py", line 889, in hf_raise_for_status
+    raise _format(HfHubHTTPError, str(e), response) from e
+huggingface_hub.errors.HfHubHTTPError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/whoami-v2' (Request ID: Root=1-69d88350-079b4a6a287a0dd853157a41;9ce994bb-a153-4ba9-aa52-30295452066c)
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+Invalid username or password.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\10919\Desktop\AI\视频字幕\subtitle-tool-v2\download_model.py", line 5, in <module>
+    login(token="hf_oCfFIJsVdEHqBFhRjNplJBuHTYjPD")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\huggingface_hub\_login.py", line 113, in login
+    _login(token, add_to_git_credential=add_to_git_credential)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\huggingface_hub\_login.py", line 379, in _login
+    token_info = whoami(token)
+  File "C:\Python314\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Python314\Lib\site-packages\huggingface_hub\hf_api.py", line 2068, in whoami
+    output = self._inner_whoami(token=token)
+  File "C:\Python314\Lib\site-packages\huggingface_hub\hf_api.py", line 2097, in _inner_whoami
+    raise HfHubHTTPError(error_message, response=e.response) from e
+huggingface_hub.errors.HfHubHTTPError: Invalid user token. The token from HF_TOKEN environment variable is invalid. Note that HF_TOKEN takes precedence over `hf auth login`.

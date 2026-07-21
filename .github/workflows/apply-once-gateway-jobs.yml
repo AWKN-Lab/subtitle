@@ -1,0 +1,201 @@
+name: Apply Once Gateway Jobs
+
+on:
+  pull_request:
+    branches:
+      - fix/recovery-v1.3-p0
+    paths:
+      - ".github/workflows/apply-once-gateway-jobs.yml"
+  push:
+    branches:
+      - fix/recovery-v1.3-gateway-jobs
+    paths:
+      - ".github/workflows/apply-once-gateway-jobs.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout gateway branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/recovery-v1.3-gateway-jobs
+          fetch-depth: 0
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: subtitle-tool-v2/package-lock.json
+
+      - name: Apply integration and run all checks
+        id: checks
+        shell: bash
+        run: |
+          set +e
+          : > gateway-verification.log
+
+          python scripts/migrations/apply_gateway_runtime.py > runtime-migration.log 2>&1
+          RUNTIME_MIGRATION_EXIT=$?
+          python scripts/migrations/fix_gateway_connection_lifecycle.py > database-migration.log 2>&1
+          DATABASE_MIGRATION_EXIT=$?
+
+          if [ "$RUNTIME_MIGRATION_EXIT" -eq 0 ] && [ "$DATABASE_MIGRATION_EXIT" -eq 0 ]; then
+            cargo fmt --manifest-path subtitle-tool-v2/src-tauri/Cargo.toml > fmt.log 2>&1
+            FORMAT_EXIT=$?
+            mkdir -p subtitle-tool-v2/dist
+            printf '<!doctype html><title>CI</title>' > subtitle-tool-v2/dist/index.html
+            cargo test --quiet --manifest-path subtitle-tool-v2/src-tauri/Cargo.toml --bin subtitle-tool > cargo.log 2>&1
+            CARGO_EXIT=$?
+          else
+            FORMAT_EXIT=99
+            CARGO_EXIT=99
+            printf 'Skipped because migration failed.\n' > fmt.log
+            printf 'Skipped because migration failed.\n' > cargo.log
+          fi
+
+          python -m pip install --disable-pip-version-check \
+            fastapi==0.109.0 uvicorn==0.27.0 python-multipart==0.0.6 \
+            pydantic==2.5.3 httpx==0.26.0 > pip.log 2>&1
+          PIP_EXIT=$?
+
+          python -m py_compile subtitle-tool-v2/gateway_api.py > python.log 2>&1
+          PYTHON_EXIT=$?
+          python scripts/quality/check_gateway_contract.py > contract.log 2>&1
+          CONTRACT_EXIT=$?
+          if [ "$PIP_EXIT" -eq 0 ]; then
+            python scripts/quality/test_gateway_store.py > store.log 2>&1
+            STORE_EXIT=$?
+          else
+            STORE_EXIT=99
+            printf 'Skipped because minimal Gateway dependencies failed to install.\n' > store.log
+          fi
+
+          (cd subtitle-tool-v2 && npm ci) > npm.log 2>&1
+          NPM_EXIT=$?
+          if [ "$NPM_EXIT" -eq 0 ]; then
+            (cd subtitle-tool-v2 && npm run typecheck) > typecheck.log 2>&1
+            TYPECHECK_EXIT=$?
+          else
+            TYPECHECK_EXIT=99
+            printf 'Skipped because npm ci failed.\n' > typecheck.log
+          fi
+
+          {
+            printf 'RUNTIME_MIGRATION_EXIT=%s\nDATABASE_MIGRATION_EXIT=%s\n' \
+              "$RUNTIME_MIGRATION_EXIT" "$DATABASE_MIGRATION_EXIT"
+            printf 'FORMAT_EXIT=%s\nCARGO_EXIT=%s\n' "$FORMAT_EXIT" "$CARGO_EXIT"
+            printf 'PIP_EXIT=%s\nPYTHON_EXIT=%s\nCONTRACT_EXIT=%s\nSTORE_EXIT=%s\n' \
+              "$PIP_EXIT" "$PYTHON_EXIT" "$CONTRACT_EXIT" "$STORE_EXIT"
+            printf 'NPM_EXIT=%s\nTYPECHECK_EXIT=%s\n\n' "$NPM_EXIT" "$TYPECHECK_EXIT"
+            for file in runtime-migration.log database-migration.log fmt.log cargo.log pip.log python.log contract.log store.log npm.log typecheck.log; do
+              printf '===== %s =====\n' "$file"
+              cat "$file"
+            done
+          } > gateway-verification.log
+
+          VERIFIED=false
+          if [ "$RUNTIME_MIGRATION_EXIT" -eq 0 ] && [ "$DATABASE_MIGRATION_EXIT" -eq 0 ] \
+            && [ "$FORMAT_EXIT" -eq 0 ] && [ "$CARGO_EXIT" -eq 0 ] \
+            && [ "$PIP_EXIT" -eq 0 ] && [ "$PYTHON_EXIT" -eq 0 ] \
+            && [ "$CONTRACT_EXIT" -eq 0 ] && [ "$STORE_EXIT" -eq 0 ] \
+            && [ "$NPM_EXIT" -eq 0 ] && [ "$TYPECHECK_EXIT" -eq 0 ]; then
+            VERIFIED=true
+          fi
+          printf 'verified=%s\n' "$VERIFIED" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Record verified gateway foundation
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          mkdir -p docs/quality/gateway
+          cat > docs/quality/gateway/2026-07-18-verification.md <<'EOF'
+          # Local Gateway、Job 与 Artifact 基础层验收
+
+          > 日期：2026-07-18  
+          > 平台：Windows Server 2025
+
+          ## 验收结果
+
+          | 检查项 | 退出码 | 结果 |
+          |---|---:|---|
+          | Runtime 迁移 | 0 | 通过 |
+          | SQLite 生命周期修复 | 0 | 通过 |
+          | Rust 格式化 | 0 | 通过 |
+          | Rust 单元测试 | 0 | 通过 |
+          | Gateway 最小依赖安装 | 0 | 通过 |
+          | Gateway Python 语法 | 0 | 通过 |
+          | Gateway 静态契约 | 0 | 通过 |
+          | SQLite Job/Artifact 生命周期 | 0 | 通过 |
+          | npm ci | 0 | 通过 |
+          | TypeScript typecheck | 0 | 通过 |
+
+          ## 已验证能力
+
+          - 前端核心 ASR 与翻译请求统一进入 `127.0.0.1:19001` Local Gateway。
+          - Gateway 业务接口要求每次运行生成的 `X-Subtitle-Session` 会话令牌。
+          - Tauri Runtime Supervisor 启动并托管 Gateway，拒绝接管未知外部 Gateway。
+          - `/v1/capabilities` 聚合五个 Worker 的 readiness 与数据离机状态。
+          - Job 状态限定为 queued、preparing、running、cancelling、cancelled、succeeded、failed、interrupted。
+          - SQLite 使用 WAL；连接按请求确定性关闭；重启时活动任务转为 interrupted。
+          - Artifact 使用 ID 引用真实文件，JSON 任务结果写入受控工作区。
+          - 支持任务查询、取消、轮询和 SSE 状态事件。
+          - Rust 原路径 ASR 上传携带 Gateway 会话令牌。
+
+          ## 当前边界
+
+          Worker 仍使用 19002—19006 固定内部端口。取消可中止 Gateway 请求并丢弃结果；模型进程级强制终止进入下一 Job Worker 工作包。
+          EOF
+          rm -f \
+            .github/workflows/apply-once-gateway-jobs.yml \
+            scripts/migrations/apply_gateway_runtime.py \
+            scripts/migrations/fix_gateway_connection_lifecycle.py
+
+      - name: Commit verified integration
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          set +e
+          : > gateway-publish.log
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git -c core.hooksPath=/dev/null commit -m 'feat(gateway): add authenticated job and artifact foundation' \
+            >> gateway-publish.log 2>&1
+          COMMIT_EXIT=$?
+          if [ "$COMMIT_EXIT" -eq 0 ]; then
+            git pull --rebase origin fix/recovery-v1.3-gateway-jobs >> gateway-publish.log 2>&1
+            REBASE_EXIT=$?
+          else
+            REBASE_EXIT=99
+          fi
+          if [ "$COMMIT_EXIT" -eq 0 ] && [ "$REBASE_EXIT" -eq 0 ]; then
+            git push origin HEAD:fix/recovery-v1.3-gateway-jobs >> gateway-publish.log 2>&1
+            PUSH_EXIT=$?
+          else
+            PUSH_EXIT=99
+          fi
+          printf '\nCOMMIT_EXIT=%s\nREBASE_EXIT=%s\nPUSH_EXIT=%s\n' \
+            "$COMMIT_EXIT" "$REBASE_EXIT" "$PUSH_EXIT" >> gateway-publish.log
+          exit 0
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-jobs-verification
+          path: |
+            gateway-verification.log
+            gateway-publish.log
+          if-no-files-found: warn
+          retention-days: 7

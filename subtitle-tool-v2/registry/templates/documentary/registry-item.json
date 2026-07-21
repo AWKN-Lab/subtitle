@@ -1,0 +1,8 @@
+{
+  "name": "documentary",
+  "version": "1.0.0",
+  "type": "template",
+  "description": "纪录片字幕模板 - 半透明黑底白字双行，适合纪录片/访谈视频",
+  "author": "AWKN LAB",
+  "tags": ["documentary", "film", "elegant"]
+}

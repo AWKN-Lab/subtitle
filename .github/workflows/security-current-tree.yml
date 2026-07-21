@@ -1,0 +1,36 @@
+name: Security Current Tree
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - "fix/**"
+      - "feat/**"
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Scan current tree for plaintext secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan high-confidence secret patterns
+        id: scan
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/security/check_tracked_secrets.py 2>&1 | tee secret-scan-report.txt
+
+      - name: Upload redacted scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: secret-scan-report
+          path: secret-scan-report.txt
+          if-no-files-found: error
+          retention-days: 7

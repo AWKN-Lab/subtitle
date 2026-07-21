@@ -1,0 +1,9 @@
+{
+  "fontSize": 20,
+  "color": "#FFFFFF",
+  "backgroundColor": "rgba(0,0,0,0.6)",
+  "lineMode": "double",
+  "position": "bottom",
+  "maxLines": 2,
+  "width": 85
+}

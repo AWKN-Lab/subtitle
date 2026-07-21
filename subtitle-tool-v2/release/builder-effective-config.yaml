@@ -1,0 +1,53 @@
+directories:
+  output: release
+  buildResources: build
+$schema: https://raw.githubusercontent.com/electron-builder/electron-builder/master/packages/app-builder-lib/scheme.json
+appId: com.awkn.subtitletool
+productName: AI字幕工具
+files:
+  - filter:
+      - dist/**/*
+      - electron/**/*
+      - '*.py'
+      - requirements.txt
+      - uploads/**/*
+      - output/**/*
+extraResources:
+  - to: app
+    filter:
+      - '*.py'
+      - requirements.txt
+asar: true
+compression: maximum
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AI字幕工具
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: '2052'
+mac:
+  target:
+    - dmg
+    - zip
+  icon: build/icon.icns
+  category: public.app-category.video
+  artifactName: ${productName}-${version}-${arch}.${ext}
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: build/icon.png
+  category: Video
+  artifactName: ${productName}-${version}-${arch}.${ext}
+electronVersion: 28.3.3

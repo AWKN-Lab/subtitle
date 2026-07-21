@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "name": "news-broadcast",
+      "type": "template",
+      "path": "templates/news-broadcast",
+      "description": "新闻播报字幕模板 - 白底黑字底部居中",
+      "tags": ["news", "broadcast", "formal", "landscape"]
+    },
+    {
+      "name": "documentary",
+      "type": "template",
+      "path": "templates/documentary",
+      "description": "纪录片字幕模板 - 半透明黑底白字双行",
+      "tags": ["documentary", "film", "elegant", "landscape"]
+    },
+    {
+      "name": "social-media",
+      "type": "template",
+      "path": "templates/social-media",
+      "description": "社交媒体字幕模板 - 竖屏弹幕风",
+      "tags": ["social", "vertical", "tiktok", "colorful"]
+    },
+    {
+      "name": "film-subtitle",
+      "type": "template",
+      "path": "templates/film-subtitle",
+      "description": "电影字幕模板 - 黄字黑边经典风格",
+      "tags": ["film", "cinema", "classic", "landscape"]
+    },
+    {
+      "name": "news-anchor",
+      "type": "voice-preset",
+      "path": "voice-presets/news-anchor",
+      "description": "新闻主播声音预设 - 男声标准普通话",
+      "tags": ["news", "male", "zh-CN", "edge"]
+    },
+    {
+      "name": "anime-character",
+      "type": "voice-preset",
+      "path": "voice-presets/anime-character",
+      "description": "动画角色声音预设 - 克隆声音(芙宁娜/胡桃)",
+      "tags": ["anime", "female", "zh-CN", "gptsovits"]
+    },
+    {
+      "name": "gaming",
+      "type": "glossary",
+      "path": "glossaries/gaming",
+      "description": "游戏行业术语库 - 中英对照",
+      "tags": ["gaming", "game", "en→zh"]
+    },
+    {
+      "name": "tech",
+      "type": "glossary",
+      "path": "glossaries/tech",
+      "description": "科技行业术语库 - 中英对照",
+      "tags": ["tech", "science", "en→zh"]
+    }
+  ]
+}

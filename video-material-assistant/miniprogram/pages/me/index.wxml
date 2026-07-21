@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="user-card">
+    <view class="avatar-area">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+    </view>
+    <text class="nickname">{{userInfo.nickName || '未登录'}}</text>
+  </view>
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.savedCount}}</text>
+      <text class="stat-label">已保存</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.uploadedCount}}</text>
+      <text class="stat-label">已上传</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.favoriteCount}}</text>
+      <text class="stat-label">收藏</text>
+    </view>
+  </view>
+  <view class="help-section">
+    <text class="section-title">使用说明</text>
+    <text class="help-text">1. 在企业微信中转发视频号卡片给客服</text>
+    <text class="help-text">2. 收到小程序卡片后点击查看</text>
+    <text class="help-text">3. 可复制文案、上传视频</text>
+  </view>
+  <text class="version">v0.1.0</text>
+</view>

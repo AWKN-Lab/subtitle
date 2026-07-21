@@ -1,0 +1,9 @@
+{
+  "fontSize": 12,
+  "color": "#FFFFFF",
+  "backgroundColor": "#FF2A55",
+  "lineMode": "single",
+  "position": "bottom",
+  "maxLines": 1,
+  "width": 90
+}

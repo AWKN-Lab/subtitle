@@ -1,0 +1,1049 @@
+{
+  "projectId": "1775963592792",
+  "videoUrl": "http://asset.localhost/C%3A%5CUsers%5C10919%5CDesktop%5CAI%5C%E8%A7%86%E9%A2%91%E5%AD%97%E5%B9%95%5Cb481dfb2c5c87e14f7f447142adcd1f6.mp4",
+  "videoName": "b481dfb2c5c87e14f7f447142adcd1f6.mp4",
+  "sourceVideoPath": "C:\\Users\\10919\\Desktop\\AI\\视频字幕\\b481dfb2c5c87e14f7f447142adcd1f6.mp4",
+  "subtitles": [
+    {
+      "id": "sub-0",
+      "startTime": 0,
+      "endTime": 4,
+      "sourceText": "あった",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-1",
+      "startTime": 4,
+      "endTime": 6,
+      "sourceText": "ロニールが作ってたノート",
+      "status": "translated",
+      "translatedText": "He's the one who's using it.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-2",
+      "startTime": 6,
+      "endTime": 9,
+      "sourceText": "フォレグスリとゲートク役の作り方も書いてある",
+      "status": "translated",
+      "translatedText": "I've been working on my hand.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-3",
+      "startTime": 10,
+      "endTime": 14,
+      "sourceText": "小説だとこうすれば魔法役ができるはず",
+      "status": "translated",
+      "translatedText": "It's a little bit of magic.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-4",
+      "startTime": 15,
+      "endTime": 17,
+      "sourceText": "え?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-5",
+      "startTime": 17,
+      "endTime": 19,
+      "sourceText": "何も起きない",
+      "status": "translated",
+      "translatedText": "What are you doing?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-6",
+      "startTime": 19,
+      "endTime": 20,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-7",
+      "startTime": 20,
+      "endTime": 24,
+      "sourceText": "もしかして転生したから魔法が使えなくなってる?",
+      "status": "translated",
+      "translatedText": "The hand of a magic man?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-8",
+      "startTime": 24,
+      "endTime": 26,
+      "sourceText": "このままじゃゲートク役が",
+      "status": "translated",
+      "translatedText": "Let's go!",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-9",
+      "startTime": 26,
+      "endTime": 28,
+      "sourceText": "ここにいたのか",
+      "status": "translated",
+      "translatedText": "I don't know.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-10",
+      "startTime": 28,
+      "endTime": 29,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-11",
+      "startTime": 29,
+      "endTime": 30,
+      "sourceText": "で?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-12",
+      "startTime": 30,
+      "endTime": 31,
+      "sourceText": "どうしてここに?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-13",
+      "startTime": 31,
+      "endTime": 34,
+      "sourceText": "一秒でも長く決めていたい",
+      "status": "translated",
+      "translatedText": "One second he's in the middle.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-14",
+      "startTime": 34,
+      "endTime": 35,
+      "sourceText": "お",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-15",
+      "startTime": 35,
+      "endTime": 37,
+      "sourceText": "それが理由では不足か",
+      "status": "translated",
+      "translatedText": "It's not enough.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-16",
+      "startTime": 37,
+      "endTime": 40,
+      "sourceText": "大きい間違って",
+      "status": "translated",
+      "translatedText": "There's a breach in the fifth half.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-17",
+      "startTime": 40,
+      "endTime": 42,
+      "sourceText": "でもここは学校でずし",
+      "status": "translated",
+      "translatedText": "I've got to get to school.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-18",
+      "startTime": 42,
+      "endTime": 45,
+      "sourceText": "そういうことならば",
+      "status": "translated",
+      "translatedText": "Lieutenant.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-19",
+      "startTime": 45,
+      "endTime": 47,
+      "sourceText": "学園がダメなら",
+      "status": "translated",
+      "translatedText": "Schoolyard.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-20",
+      "startTime": 47,
+      "endTime": 49,
+      "sourceText": "政府デートはいいだろう",
+      "status": "translated",
+      "translatedText": "It's part of the government.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-21",
+      "startTime": 49,
+      "endTime": 50,
+      "sourceText": "で?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-22",
+      "startTime": 50,
+      "endTime": 51,
+      "sourceText": "で?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-23",
+      "startTime": 51,
+      "endTime": 52,
+      "sourceText": "で?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-24",
+      "startTime": 52,
+      "endTime": 54,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-25",
+      "startTime": 54,
+      "endTime": 56,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-26",
+      "startTime": 56,
+      "endTime": 58,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-27",
+      "startTime": 58,
+      "endTime": 60,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-28",
+      "startTime": 60,
+      "endTime": 61,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-29",
+      "startTime": 61,
+      "endTime": 63,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-30",
+      "startTime": 63,
+      "endTime": 66,
+      "sourceText": "緊張役がない",
+      "status": "translated",
+      "translatedText": "In the middle of a state of emergency.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-31",
+      "startTime": 66,
+      "endTime": 67,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-32",
+      "startTime": 67,
+      "endTime": 70,
+      "sourceText": "あれくの瞳の色みたいだ",
+      "status": "translated",
+      "translatedText": "It's in the heart.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-33",
+      "startTime": 70,
+      "endTime": 72,
+      "sourceText": "きれい",
+      "status": "translated",
+      "translatedText": "In the middle of nowhere.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-34",
+      "startTime": 72,
+      "endTime": 74,
+      "sourceText": "うん",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-35",
+      "startTime": 74,
+      "endTime": 77,
+      "sourceText": "天主",
+      "status": "translated",
+      "translatedText": "God.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-36",
+      "startTime": 77,
+      "endTime": 80,
+      "sourceText": "小運動のネックレスを購入したいんだが",
+      "status": "translated",
+      "translatedText": "Little sports people have been...",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-37",
+      "startTime": 81,
+      "endTime": 82,
+      "sourceText": "あ?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-38",
+      "startTime": 82,
+      "endTime": 83,
+      "sourceText": "え?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-39",
+      "startTime": 88,
+      "endTime": 91,
+      "sourceText": "君によく似合っている",
+      "status": "translated",
+      "translatedText": "It's like the Middle Ages.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-40",
+      "startTime": 91,
+      "endTime": 94,
+      "sourceText": "こんな効果なしのいただくわけには",
+      "status": "translated",
+      "translatedText": "It's the middle part of the pineapple.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-41",
+      "startTime": 94,
+      "endTime": 96,
+      "sourceText": "このネックレスを見るたびに",
+      "status": "translated",
+      "translatedText": "It's too late for you.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-42",
+      "startTime": 96,
+      "endTime": 100,
+      "sourceText": "君が私を思い出してくれますように",
+      "status": "translated",
+      "translatedText": "It's in your mind.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-43",
+      "startTime": 100,
+      "endTime": 104,
+      "sourceText": "一人ごと聞かれてた",
+      "status": "translated",
+      "translatedText": "♪ One of you ♪",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-44",
+      "startTime": 106,
+      "endTime": 109,
+      "sourceText": "リリートの今役は解消しようと思う",
+      "status": "translated",
+      "translatedText": "It's not like we're going to die.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-45",
+      "startTime": 110,
+      "endTime": 112,
+      "sourceText": "元々おやが勝手に",
+      "status": "translated",
+      "translatedText": "Won-won won!",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-46",
+      "startTime": 112,
+      "endTime": 113,
+      "sourceText": "ダメです!",
+      "status": "translated",
+      "translatedText": "Psst!",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-47",
+      "startTime": 113,
+      "endTime": 115,
+      "sourceText": "絶対",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-48",
+      "startTime": 115,
+      "endTime": 117,
+      "sourceText": "なぜ君がそんなに",
+      "status": "translated",
+      "translatedText": "Your Highness.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-49",
+      "startTime": 117,
+      "endTime": 119,
+      "sourceText": "それは",
+      "status": "translated",
+      "translatedText": "Your Highness.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-50",
+      "startTime": 119,
+      "endTime": 122,
+      "sourceText": "とにかくダメなんです",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-51",
+      "startTime": 123,
+      "endTime": 124,
+      "sourceText": "あれく",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-52",
+      "startTime": 124,
+      "endTime": 128,
+      "sourceText": "さっきはなんで突然あんなことを",
+      "status": "translated",
+      "translatedText": "It's so sudden.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-53",
+      "startTime": 128,
+      "endTime": 130,
+      "sourceText": "あ",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-54",
+      "startTime": 130,
+      "endTime": 132,
+      "sourceText": "あのあれくでんか",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-55",
+      "startTime": 132,
+      "endTime": 135,
+      "sourceText": "何かネックレスの俺がしたいんですが",
+      "status": "translated",
+      "translatedText": "I'm in the middle of my bed.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-56",
+      "startTime": 135,
+      "endTime": 138,
+      "sourceText": "見返りが欲しくてしたことではない",
+      "status": "translated",
+      "translatedText": "I'm in the middle of something.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-57",
+      "startTime": 138,
+      "endTime": 140,
+      "sourceText": "でも",
+      "status": "translated",
+      "translatedText": "Squirt.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-58",
+      "startTime": 143,
+      "endTime": 145,
+      "sourceText": "では",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-59",
+      "startTime": 145,
+      "endTime": 147,
+      "sourceText": "機能の続きをして",
+      "status": "translated",
+      "translatedText": "Capable.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-60",
+      "startTime": 147,
+      "endTime": 149,
+      "sourceText": "君を愛したい",
+      "status": "translated",
+      "translatedText": "♪ I love you ♪",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-61",
+      "startTime": 152,
+      "endTime": 154,
+      "sourceText": "分かりました",
+      "status": "translated",
+      "translatedText": "Split",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-62",
+      "startTime": 155,
+      "endTime": 158,
+      "sourceText": "で、手でするだけですよ",
+      "status": "translated",
+      "translatedText": "I'll take it.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-63",
+      "startTime": 158,
+      "endTime": 161,
+      "sourceText": "俺に触れちゃっためですからね",
+      "status": "translated",
+      "translatedText": "I'm your friend.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-64",
+      "startTime": 163,
+      "endTime": 165,
+      "sourceText": "もうこんな大きく",
+      "status": "translated",
+      "translatedText": "It's a big hand.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-65",
+      "startTime": 165,
+      "endTime": 167,
+      "sourceText": "君がするといったんだ",
+      "status": "translated",
+      "translatedText": "I'll be right back.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-66",
+      "startTime": 168,
+      "endTime": 170,
+      "sourceText": "頑張ってくれるんだよ",
+      "status": "translated",
+      "translatedText": "You've got to be tough.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-67",
+      "startTime": 170,
+      "endTime": 174,
+      "sourceText": "自分以外のものは初めてですし",
+      "status": "translated",
+      "translatedText": "It's the first time I've ever seen...",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-68",
+      "startTime": 174,
+      "endTime": 176,
+      "sourceText": "緊張して",
+      "status": "translated",
+      "translatedText": "Nervous.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-69",
+      "startTime": 178,
+      "endTime": 181,
+      "sourceText": "私が初めてか",
+      "status": "translated",
+      "translatedText": "It's the first time in my life.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-70",
+      "startTime": 194,
+      "endTime": 197,
+      "sourceText": "好きな人と触れ合えることは",
+      "status": "translated",
+      "translatedText": "That's a nice touch.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-71",
+      "startTime": 197,
+      "endTime": 200,
+      "sourceText": "こんなに気持ちいいんだな",
+      "status": "translated",
+      "translatedText": "In the middle of everything.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-72",
+      "startTime": 202,
+      "endTime": 203,
+      "sourceText": "ありがとう",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-73",
+      "startTime": 203,
+      "endTime": 205,
+      "sourceText": "どうにいる",
+      "status": "translated",
+      "translatedText": "Lieutenant.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-74",
+      "startTime": 208,
+      "endTime": 210,
+      "sourceText": "帰りどこに行く?",
+      "status": "translated",
+      "translatedText": "What?",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-75",
+      "startTime": 210,
+      "endTime": 212,
+      "sourceText": "そうですね",
+      "status": "translated",
+      "translatedText": "Your friend.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-76",
+      "startTime": 212,
+      "endTime": 214,
+      "sourceText": "好きな人と触れ合えることは",
+      "status": "translated",
+      "translatedText": "That's a nice touch.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-77",
+      "startTime": 214,
+      "endTime": 217,
+      "sourceText": "こんなに気持ちいいんだな",
+      "status": "translated",
+      "translatedText": "In the middle of everything.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-78",
+      "startTime": 217,
+      "endTime": 219,
+      "sourceText": "でも",
+      "status": "translated",
+      "translatedText": "Squirt.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-79",
+      "startTime": 219,
+      "endTime": 223,
+      "sourceText": "こんなに気持ちいいなって知らなかったよ",
+      "status": "translated",
+      "translatedText": "I know where to find it.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-80",
+      "startTime": 224,
+      "endTime": 228,
+      "sourceText": "あれくが本当に好きな人はリリーなんだ",
+      "status": "translated",
+      "translatedText": "It's a good idea.",
+      "speakerId": 0,
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-81",
+      "startTime": 228,
+      "endTime": 230,
+      "sourceText": "早く劇役を作って",
+      "status": "translated",
+      "translatedText": "I'm not going anywhere.",
+      "voice": "en-US-JennyNeural"
+    },
+    {
+      "id": "sub-82",
+      "startTime": 230,
+      "endTime": 233,
+      "sourceText": "あれくとストーリーを元に戻さないと",
+      "status": "translated",
+      "translatedText": "We're in the middle of the day.",
+      "voice": "en-US-GuyNeural"
+    },
+    {
+      "id": "sub-83",
+      "startTime": 233,
+      "endTime": 237,
+      "sourceText": "どうすればまた魔法長号ができるんだろう",
+      "status": "translated",
+      "translatedText": "I'll be back in a minute.",
+      "voice": "en-US-SaraNeural"
+    },
+    {
+      "id": "sub-84",
+      "startTime": 237,
+      "endTime": 239,
+      "sourceText": "原則でも",
+      "status": "translated",
+      "translatedText": "It's the rule.",
+      "voice": "en-US-MichelleNeural"
+    },
+    {
+      "id": "sub-85",
+      "startTime": 239,
+      "endTime": 242,
+      "sourceText": "ロニールの情報はあんまりなかったし",
+      "status": "translated",
+      "translatedText": "He's got information.",
+      "voice": "en-GB-SoniaNeural"
+    },
+    {
+      "id": "sub-86",
+      "startTime": 242,
+      "endTime": 243,
+      "sourceText": "よし",
+      "status": "translated",
+      "translatedText": "Where?",
+      "voice": "en-GB-RyanNeural"
+    },
+    {
+      "id": "sub-87",
+      "startTime": 243,
+      "endTime": 245,
+      "sourceText": "こんなときは",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "voice": "en-AU-NatashaNeural"
+    },
+    {
+      "id": "sub-88",
+      "startTime": 245,
+      "endTime": 248,
+      "sourceText": "まずはできること",
+      "status": "translated",
+      "translatedText": "Zenium",
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-89",
+      "startTime": 248,
+      "endTime": 251,
+      "sourceText": "素材集めにせいを出すぞ",
+      "status": "translated",
+      "translatedText": "It's a collection of material that's...",
+      "voice": "en-US-JennyNeural"
+    },
+    {
+      "id": "sub-90",
+      "startTime": 253,
+      "endTime": 255,
+      "sourceText": "どうにいる?テラビさん",
+      "status": "translated",
+      "translatedText": "I'll be right back.",
+      "voice": "en-US-GuyNeural"
+    },
+    {
+      "id": "sub-91",
+      "startTime": 255,
+      "endTime": 257,
+      "sourceText": "誰?",
+      "status": "translated",
+      "translatedText": "Who?",
+      "voice": "en-US-SaraNeural"
+    },
+    {
+      "id": "sub-92",
+      "startTime": 314,
+      "endTime": 316,
+      "sourceText": "私のものにしたけ",
+      "status": "translated",
+      "translatedText": "I don't know.",
+      "voice": "en-US-MichelleNeural"
+    },
+    {
+      "id": "sub-93",
+      "startTime": 316,
+      "endTime": 319,
+      "sourceText": "愛しつくそう",
+      "status": "translated",
+      "translatedText": "Love the Crown.",
+      "voice": "en-GB-SoniaNeural"
+    },
+    {
+      "id": "sub-94",
+      "startTime": 319,
+      "endTime": 321,
+      "sourceText": "天使の光",
+      "status": "translated",
+      "translatedText": "Angels shine.",
+      "voice": "en-GB-RyanNeural"
+    },
+    {
+      "id": "sub-95",
+      "startTime": 321,
+      "endTime": 323,
+      "sourceText": "二人ずつ",
+      "status": "translated",
+      "translatedText": "Two.",
+      "voice": "en-AU-NatashaNeural"
+    },
+    {
+      "id": "sub-96",
+      "startTime": 323,
+      "endTime": 326,
+      "sourceText": "あの子に光れ",
+      "status": "translated",
+      "translatedText": "The twilight.",
+      "voice": "en-US-AriaNeural"
+    },
+    {
+      "id": "sub-97",
+      "startTime": 326,
+      "endTime": 327,
+      "sourceText": "初めてなる",
+      "status": "translated",
+      "translatedText": "First class",
+      "voice": "en-US-JennyNeural"
+    },
+    {
+      "id": "sub-98",
+      "startTime": 327,
+      "endTime": 329,
+      "sourceText": "箱を明日を",
+      "status": "translated",
+      "translatedText": "The box is tomorrow.",
+      "voice": "en-US-GuyNeural"
+    },
+    {
+      "id": "sub-99",
+      "startTime": 329,
+      "endTime": 332,
+      "sourceText": "受け入れたり",
+      "status": "translated",
+      "translatedText": "I'm in trouble.",
+      "voice": "en-US-SaraNeural"
+    },
+    {
+      "id": "sub-100",
+      "startTime": 332,
+      "endTime": 335,
+      "sourceText": "怪しい気をすべて",
+      "status": "translated",
+      "translatedText": "It's weird.",
+      "voice": "en-US-MichelleNeural"
+    },
+    {
+      "id": "sub-101",
+      "startTime": 335,
+      "endTime": 339,
+      "sourceText": "あたらめて愛していたり",
+      "status": "translated",
+      "translatedText": "I love you.",
+      "voice": "en-GB-SoniaNeural"
+    },
+    {
+      "id": "sub-102",
+      "startTime": 339,
+      "endTime": 342,
+      "sourceText": "そしてある期待でも",
+      "status": "translated",
+      "translatedText": "He's looking forward to it.",
+      "voice": "en-GB-RyanNeural"
+    },
+    {
+      "id": "sub-103",
+      "startTime": 342,
+      "endTime": 345,
+      "sourceText": "繋いで",
+      "status": "translated",
+      "translatedText": "I don't know.",
+      "voice": "en-AU-NatashaNeural"
+    }
+  ],
+  "transcriptStatus": "idle",
+  "translationStatus": "idle",
+  "targetLanguage": "zh",
+  "subtitleStyle": {
+    "fontSize": 20,
+    "color": "#FFFFFF",
+    "backgroundColor": "rgba(0, 0, 0, 0.7)",
+    "position": "bottom",
+    "maxLines": 2,
+    "positionOffsetY": 0,
+    "positionOffsetX": 0,
+    "lineMode": "single",
+    "width": 85
+  },
+  "audioPath": "C:\\Users\\10919\\AppData\\Local\\Temp\\st_audio_1777288210678.aac",
+  "logoOverlay": {
+    "enabled": false,
+    "x": 5,
+    "y": 5,
+    "width": 15,
+    "height": 10,
+    "opacity": 1
+  },
+  "savedAt": "2026-04-29T14:02:11.038Z"
+}

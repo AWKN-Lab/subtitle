@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "default",
+  "description": "Default capabilities for the app",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "fs:default",
+    {
+      "identifier": "fs:allow-stat",
+      "allow": [{"path": "**"}]
+    },
+    "fs:allow-read-text-file",
+    {
+      "identifier": "fs:allow-read-file",
+      "allow": [{"path": "**"}]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [{"path": "**"}]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [{"path": "**"}]
+    },
+    {
+      "identifier": "fs:allow-read-dir",
+      "allow": [{"path": "**"}]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [{"path": "**"}]
+    },
+    {
+      "identifier": "fs:allow-remove",
+      "allow": [{"path": "**"}]
+    },
+    "dialog:default",
+    "shell:default",
+    "http:default",
+    "notification:default",
+    "os:default"
+  ]
+}

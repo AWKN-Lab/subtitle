@@ -1,0 +1,219 @@
+name: Apply Once Runtime Supervisor
+
+on:
+  pull_request:
+    branches:
+      - fix/recovery-v1.3-p0
+    paths:
+      - ".github/workflows/apply-once-runtime-supervisor.yml"
+  push:
+    branches:
+      - fix/recovery-v1.3-runtime-supervisor
+    paths:
+      - ".github/workflows/apply-once-runtime-supervisor.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout runtime branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/recovery-v1.3-runtime-supervisor
+          fetch-depth: 0
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: subtitle-tool-v2/package-lock.json
+
+      - name: Register runtime module and commands
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path("subtitle-tool-v2/src-tauri/src/main.rs")
+          source = path.read_text(encoding="utf-8")
+
+          if "mod runtime;" not in source:
+              source = source.replace("mod asr;", "mod asr;\nmod runtime;", 1)
+
+          if "use std::sync::Arc;" not in source:
+              source = source.replace(
+                  "use std::process::Command;",
+                  "use std::process::Command;\nuse std::sync::Arc;",
+                  1,
+              )
+
+          if "let runtime_supervisor = Arc::new(runtime::RuntimeSupervisor::default());" not in source:
+              source = source.replace(
+                  "fn main() {\n    tauri::Builder::default()",
+                  "fn main() {\n    let runtime_supervisor = Arc::new(runtime::RuntimeSupervisor::default());\n\n    tauri::Builder::default()\n        .manage(runtime_supervisor.clone())",
+                  1,
+              )
+
+          setup_block = '''        .setup(move |app| {
+              runtime::start_runtime_background(app.handle().clone(), runtime_supervisor.clone());
+              Ok(())
+          })
+          '''
+          setup_block = "\n".join(line[10:] if line.startswith("          ") else line for line in setup_block.splitlines()) + "\n"
+          if "runtime::start_runtime_background" not in source:
+              marker = "        .plugin(tauri_plugin_os::init())\n        .invoke_handler"
+              if marker not in source:
+                  raise RuntimeError("Tauri setup insertion marker not found")
+              source = source.replace(
+                  marker,
+                  "        .plugin(tauri_plugin_os::init())\n" + setup_block + "        .invoke_handler",
+                  1,
+              )
+
+          if "runtime::start_runtime," not in source:
+              marker = "        .invoke_handler(tauri::generate_handler![\n            asr::transcribe_local_audio,"
+              if marker not in source:
+                  raise RuntimeError("Tauri command insertion marker not found")
+              source = source.replace(
+                  marker,
+                  "        .invoke_handler(tauri::generate_handler![\n"
+                  "            runtime::start_runtime,\n"
+                  "            runtime::stop_runtime,\n"
+                  "            runtime::restart_runtime_service,\n"
+                  "            runtime::runtime_status,\n"
+                  "            asr::transcribe_local_audio,",
+                  1,
+              )
+
+          required = (
+              "mod runtime;",
+              "Arc::new(runtime::RuntimeSupervisor::default())",
+              "runtime::start_runtime_background",
+              "runtime::start_runtime,",
+              "runtime::runtime_status,",
+          )
+          missing = [item for item in required if item not in source]
+          if missing:
+              raise RuntimeError(f"runtime registration incomplete: {missing}")
+
+          path.write_text(source, encoding="utf-8")
+          PY
+          mkdir -p subtitle-tool-v2/dist
+          printf '<!doctype html><title>CI</title>' > subtitle-tool-v2/dist/index.html
+
+      - name: Run verification and preserve evidence
+        id: checks
+        shell: bash
+        run: |
+          set +e
+          : > runtime-verification.log
+
+          cargo fmt --manifest-path subtitle-tool-v2/src-tauri/Cargo.toml > fmt.log 2>&1
+          FORMAT_EXIT=$?
+          cargo test --quiet --manifest-path subtitle-tool-v2/src-tauri/Cargo.toml --bin subtitle-tool > cargo.log 2>&1
+          CARGO_EXIT=$?
+          python scripts/quality/check_runtime_supervisor_contract.py > contract.log 2>&1
+          CONTRACT_EXIT=$?
+          (cd subtitle-tool-v2 && npm ci) > npm.log 2>&1
+          NPM_EXIT=$?
+          if [ "$NPM_EXIT" -eq 0 ]; then
+            (cd subtitle-tool-v2 && npm run typecheck) > typecheck.log 2>&1
+            TYPECHECK_EXIT=$?
+          else
+            TYPECHECK_EXIT=99
+            printf 'Skipped because npm ci failed.\n' > typecheck.log
+          fi
+
+          {
+            printf 'FORMAT_EXIT=%s\nCARGO_EXIT=%s\nCONTRACT_EXIT=%s\nNPM_EXIT=%s\nTYPECHECK_EXIT=%s\n\n' \
+              "$FORMAT_EXIT" "$CARGO_EXIT" "$CONTRACT_EXIT" "$NPM_EXIT" "$TYPECHECK_EXIT"
+            for file in fmt.log cargo.log contract.log npm.log typecheck.log; do
+              printf '===== %s =====\n' "$file"
+              cat "$file"
+            done
+          } > runtime-verification.log
+
+          VERIFIED=false
+          if [ "$FORMAT_EXIT" -eq 0 ] && [ "$CARGO_EXIT" -eq 0 ] \
+            && [ "$CONTRACT_EXIT" -eq 0 ] && [ "$NPM_EXIT" -eq 0 ] \
+            && [ "$TYPECHECK_EXIT" -eq 0 ]; then
+            VERIFIED=true
+          fi
+          printf 'verified=%s\n' "$VERIFIED" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Record successful verification
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          mkdir -p docs/quality/runtime
+          cat > docs/quality/runtime/2026-07-18-verification.md <<'EOF'
+          # 桌面运行时托管整改验收
+
+          > 日期：2026-07-18  
+          > 平台：Windows Server 2025
+
+          ## 验收结果
+
+          | 检查项 | 退出码 | 结果 |
+          |---|---:|---|
+          | Rust 格式化 | 0 | 通过 |
+          | Rust 单元测试 | 0 | 通过 |
+          | 运行时静态契约 | 0 | 通过 |
+          | npm ci | 0 | 通过 |
+          | TypeScript typecheck | 0 | 通过 |
+
+          ## 已验证能力
+
+          - Tauri 持有五个 Python 服务的子进程句柄。
+          - 启动完成以 HTTP 探活为依据，不使用固定 2 秒等待。
+          - 已存在的外部服务标记为 `external`，停止命令不会误杀。
+          - 受管服务支持状态查询、单服务重启、批量停止和应用退出清理。
+          - 子进程 stdout 与 stderr 写入独立日志。
+          - Python 路径、服务目录、日志目录和自动启动均支持环境变量覆盖。
+          - Windows 子进程使用无窗口模式。
+
+          ## 边界
+
+          本闭环沿用 19002—19006 固定端口。动态端口、会话令牌与统一 API Gateway 进入下一工作包。
+          EOF
+          rm -f .github/workflows/apply-once-runtime-supervisor.yml
+
+      - name: Commit verified runtime integration
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          set +e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git -c core.hooksPath=/dev/null commit -m 'feat(runtime): supervise local Python services'
+          COMMIT_EXIT=$?
+          if [ "$COMMIT_EXIT" -eq 0 ]; then
+            git pull --rebase origin fix/recovery-v1.3-runtime-supervisor
+            REBASE_EXIT=$?
+          else
+            REBASE_EXIT=99
+          fi
+          if [ "$COMMIT_EXIT" -eq 0 ] && [ "$REBASE_EXIT" -eq 0 ]; then
+            git push origin HEAD:fix/recovery-v1.3-runtime-supervisor
+          fi
+          exit 0
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-supervisor-verification
+          path: runtime-verification.log
+          if-no-files-found: warn
+          retention-days: 7

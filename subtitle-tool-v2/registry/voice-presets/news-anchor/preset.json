@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "engine": "edge",
+    "voice": "zh-CN-YunxiNeural",
+    "language": "zh-CN",
+    "speed": 1.0,
+    "pitch": 0
+  },
+  "fallback": {
+    "engine": "minimax",
+    "voice": "male-qn-qingse",
+    "language": "zh-CN",
+    "speed": 1.0,
+    "pitch": 0
+  }
+}

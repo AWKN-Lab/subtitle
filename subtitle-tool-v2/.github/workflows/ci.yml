@@ -1,0 +1,123 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # 每周一凌晨2点运行安全扫描
+    - cron: '0 2 * * 1'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11']
+        node-version: ['18', '20']
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Set up Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest pytest-cov flake8 black bandit safety mypy
+
+    - name: Install Node.js dependencies
+      run: |
+        npm ci
+
+    - name: Run Python linter (flake8)
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+    - name: Run Python formatter check (black)
+      run: |
+        black --check .
+
+    - name: Run Python type check (mypy)
+      run: |
+        mypy . --ignore-missing-imports
+
+    - name: Run Python security scan (bandit)
+      run: |
+        bandit -r . -f json -o bandit-report.json || true
+        bandit -r . -ll
+
+    - name: Check Python dependencies for known vulnerabilities (safety)
+      run: |
+        safety check --json --output safety-report.json || true
+        safety check
+
+    - name: Run Python tests with coverage
+      run: |
+        pytest --cov=. --cov-report=xml --cov-report=html --cov-fail-under=80
+
+    - name: Run Node.js linter
+      run: |
+        npm run lint
+
+    - name: Run Node.js type check
+      run: |
+        npm run typecheck
+
+    - name: Run Node.js tests
+      run: |
+        npm test -- --coverage
+
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        files: ./coverage.xml,./coverage/lcov.info
+        flags: unittests
+        name: codecov-umbrella
+
+    - name: Upload security scan results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: security-reports
+        path: |
+          bandit-report.json
+          safety-report.json
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Build application
+      run: npm run build
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build
+        path: dist/

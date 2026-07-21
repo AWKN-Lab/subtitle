@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "engine": "gptsovits",
+    "voice": "cloned-furina",
+    "language": "zh-CN",
+    "speed": 1.0,
+    "pitch": 2
+  },
+  "fallback": {
+    "engine": "edge",
+    "voice": "zh-CN-XiaoyiNeural",
+    "language": "zh-CN",
+    "speed": 1.1,
+    "pitch": 0
+  }
+}

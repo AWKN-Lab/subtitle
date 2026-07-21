@@ -1,0 +1,5 @@
+# 智影字幕通 v1.3 Recovery 本地 ASR 依赖
+-r runtime-core.in
+
+openai-whisper==20250625
+torch==2.13.0

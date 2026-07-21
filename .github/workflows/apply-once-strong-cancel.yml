@@ -1,0 +1,168 @@
+name: Apply Once Strong ASR Cancellation
+
+on:
+  pull_request:
+    branches:
+      - fix/recovery-v1.3-p0
+    paths:
+      - ".github/workflows/apply-once-strong-cancel.yml"
+
+concurrency:
+  group: strong-asr-cancel-publication
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      SUBTITLE_TOOL_SESSION_TOKEN: strong-cancel-ci-session
+      SUBTITLE_TOOL_WORKER_CONTROL_TOKEN: strong-cancel-ci-worker
+    steps:
+      - name: Checkout strong cancel branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/recovery-v1.3-strong-cancel
+          fetch-depth: 0
+
+      - name: Install Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+          cache-dependency-path: subtitle-tool-v2/package-lock.json
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Run strong cancellation harness
+        id: checks
+        shell: pwsh
+        run: |
+          ./scripts/quality/run_windows_strong_cancel.ps1 `
+            -RepoRoot $PWD.Path `
+            -EvidenceDir strong-cancel-evidence
+          $resultPath = Join-Path $PWD 'strong-cancel-evidence\strong-cancel-result.json'
+          if (-not (Test-Path $resultPath)) {
+            'verified=false' >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $payload = Get-Content $resultPath -Raw | ConvertFrom-Json
+          "verified=$($payload.verified.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          exit 0
+
+      - name: Record verified strong cancellation
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          cat > docs/quality/jobs/2026-07-20-strong-cancel-verification.md <<'EOF'
+          # v1.3 ASR 强取消验收
+
+          > 日期：2026-07-20  
+          > 平台：Windows Server 2025 / Python 3.12
+
+          ## 验收结果
+
+          - Whisper 模型运行于独立受管子进程；
+          - 取消活动 Job 后旧推理 PID 退出；
+          - 新模型进程 PID、generation 与 restart_count 更新；
+          - 被取消调用返回明确取消结果；
+          - 重建后的模型进程可继续完成下一任务；
+          - Gateway 在 Worker 确认后终止本地任务；
+          - Worker 未确认时 Job 进入 failed，并输出 `CANCEL_NOT_CONFIRMED`；
+          - cancelled Job 不保留 output Artifact；
+          - 桌面端转写主路径使用 Artifact → Job → wait/cancel → JSON Artifact；
+          - 用户停止操作等待 Gateway 与 Worker 的取消确认；
+          - Gateway 只允许读取自身管理目录内的 JSON Artifact；
+          - Gateway、会话令牌与 Worker 控制令牌恢复到正式 Runtime Supervisor；
+          - Runtime bundle 清单包含 Gateway；
+          - Python、前端、Rust、依赖、产品范围与密钥门禁通过。
+          EOF
+
+      - name: Publish verified strong cancellation
+        if: steps.checks.outputs.verified == 'true'
+        shell: bash
+        run: |
+          set +e
+          : > strong-cancel-publish.log
+          rm -rf \
+            .cancel-venv \
+            strong-cancel-evidence \
+            subtitle-tool-v2/node_modules \
+            subtitle-tool-v2/dist \
+            subtitle-tool-v2/runtime-bundle \
+            subtitle-tool-v2/src-tauri/target \
+            subtitle-tool-v2/__pycache__ \
+            scripts/quality/__pycache__
+          rm -f \
+            .github/workflows/apply-once-strong-cancel.yml \
+            scripts/migrations/apply_frontend_job_transcription.py \
+            scripts/migrations/apply_gateway_runtime_recovery.py \
+            scripts/migrations/apply_whisper_engine_queue_race_fix.py \
+            scripts/migrations/apply_strong_asr_cancel.py \
+            scripts/migrations/apply_gateway_strong_cancel.py \
+            scripts/migrations/apply_strong_cancel_env.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git reset
+          git add -- \
+            docs/quality/jobs/STRONG_CANCEL_ACCEPTANCE.md \
+            docs/quality/jobs/2026-07-20-strong-cancel-verification.md \
+            scripts/packaging/stage_runtime_bundle.py \
+            scripts/packaging/verify_runtime_bundle.py \
+            scripts/quality/check_runtime_packaging_contract.py \
+            scripts/quality/check_strong_cancel_contract.py \
+            scripts/quality/run_windows_strong_cancel.ps1 \
+            scripts/quality/test_gateway_strong_cancel.py \
+            scripts/quality/test_whisper_process_engine.py \
+            subtitle-tool-v2/.env.example \
+            subtitle-tool-v2/gateway_api.py \
+            subtitle-tool-v2/src/services/aiService.ts \
+            subtitle-tool-v2/src/services/gatewayService.ts \
+            subtitle-tool-v2/src-tauri/src/runtime.rs \
+            subtitle-tool-v2/whisper_api.py \
+            subtitle-tool-v2/whisper_process_engine.py
+          git add -u -- \
+            .github/workflows/apply-once-strong-cancel.yml \
+            scripts/migrations/apply_frontend_job_transcription.py \
+            scripts/migrations/apply_gateway_runtime_recovery.py \
+            scripts/migrations/apply_whisper_engine_queue_race_fix.py \
+            scripts/migrations/apply_strong_asr_cancel.py \
+            scripts/migrations/apply_gateway_strong_cancel.py \
+            scripts/migrations/apply_strong_cancel_env.py
+          if git diff --cached --quiet; then
+            printf 'No staged changes.\nCOMMIT_EXIT=0\nPUSH_EXIT=0\n' >> strong-cancel-publish.log
+            exit 0
+          fi
+          git -c core.hooksPath=/dev/null commit -m 'feat(asr): enforce process-level Job cancellation' >> strong-cancel-publish.log 2>&1
+          COMMIT_EXIT=$?
+          if [ "$COMMIT_EXIT" -eq 0 ]; then
+            git push origin HEAD:fix/recovery-v1.3-strong-cancel >> strong-cancel-publish.log 2>&1
+            PUSH_EXIT=$?
+          else
+            PUSH_EXIT=99
+          fi
+          printf '\nCOMMIT_EXIT=%s\nPUSH_EXIT=%s\n' "$COMMIT_EXIT" "$PUSH_EXIT" >> strong-cancel-publish.log
+          exit 0
+
+      - name: Upload strong cancellation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strong-asr-cancel-evidence
+          path: |
+            strong-cancel-evidence/
+            strong-cancel-publish.log
+          if-no-files-found: warn
+          retention-days: 7

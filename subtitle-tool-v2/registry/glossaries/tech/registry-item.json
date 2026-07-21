@@ -1,0 +1,9 @@
+{
+  "name": "tech",
+  "version": "1.0.0",
+  "type": "glossary",
+  "description": "科技行业术语库 - 英文科技术语中文对照",
+  "author": "AWKN LAB",
+  "tags": ["tech", "science", "en→zh"],
+  "direction": "en→zh"
+}

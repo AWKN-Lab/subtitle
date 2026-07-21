@@ -1,0 +1,18 @@
+<view class="material-card">
+  <view class="card-cover" wx:if="{{material.coverUrl}}">
+    <image class="cover-img" src="{{material.coverUrl}}" mode="aspectFill" />
+  </view>
+  <view class="card-body">
+    <view class="card-title text-ellipsis-2">{{material.title || '无标题'}}</view>
+    <view class="card-summary text-ellipsis" wx:if="{{material.textContent}}">
+      {{material.textContent}}
+    </view>
+    <view class="card-footer">
+      <view class="card-meta">
+        <text class="meta-source">{{material.sourceTypeText || '视频号'}}</text>
+        <text class="meta-time" wx:if="{{material.createdAtText}}">{{material.createdAtText}}</text>
+      </view>
+      <status-badge status="{{material.status}}" />
+    </view>
+  </view>
+</view>

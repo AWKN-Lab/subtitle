@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "智影字幕通",
+  "version": "1.3.0",
+  "identifier": "com.awkn.zhiying.subtitle",
+  "build": {
+    "beforeBuildCommand": "python ../scripts/packaging/verify_runtime_bundle.py --bundle runtime-bundle && npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:18080",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "智影字幕通",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1200,
+        "minHeight": 700,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' blob: data: asset: http://asset.localhost; connect-src 'self' http://localhost:* http://127.0.0.1:*",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "**"
+        ]
+      }
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "wix": null,
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "resources": {
+      "../runtime-bundle": "runtime"
+    },
+    "shortDescription": "智影字幕通：本地视频转写、字幕编辑、翻译与导出",
+    "longDescription": "智影字幕通 v1.3 Recovery Release，面向 Windows 的本地视频字幕生产工具。"
+  }
+}

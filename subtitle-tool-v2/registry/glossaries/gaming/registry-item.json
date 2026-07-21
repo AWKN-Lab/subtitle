@@ -1,0 +1,9 @@
+{
+  "name": "gaming",
+  "version": "1.0.0",
+  "type": "glossary",
+  "description": "游戏行业术语库 - 英文游戏术语中文对照",
+  "author": "AWKN LAB",
+  "tags": ["gaming", "game", "en→zh"],
+  "direction": "en→zh"
+}

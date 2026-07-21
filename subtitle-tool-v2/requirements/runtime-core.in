@@ -1,0 +1,8 @@
+# 智影字幕通 v1.3 Recovery 默认服务依赖
+# 目标：Gateway、Recovery Backend、Translate API。
+# 通过 pip-tools 生成带哈希的 Windows 锁文件后进入正式 runtime bundle。
+fastapi==0.139.2
+httpx==0.28.1
+python-multipart==0.0.32
+requests==2.34.2
+uvicorn==0.51.0

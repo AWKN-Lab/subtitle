@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索素材..." bindinput="onSearch" value="{{searchKeyword}}" />
+  </view>
+  <scroll-view class="filter-tabs" scroll-x>
+    <view wx:for="{{filters}}" wx:key="*this" class="filter-tab {{activeFilter === item ? 'active' : ''}}" data-filter="{{item}}" bindtap="onFilterTap">
+      {{filterLabels[index]}}
+    </view>
+  </scroll-view>
+  <view class="material-list">
+    <material-card wx:for="{{materials}}" wx:key="material_code" material="{{item}}" bindtap="onCardTap" data-code="{{item.material_code}}" />
+  </view>
+  <empty-state wx:if="{{!loading && materials.length === 0}}" message="暂无素材" />
+  <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+  <view wx:if="{{!hasMore && materials.length > 0}}" class="no-more">没有更多了</view>
+</view>

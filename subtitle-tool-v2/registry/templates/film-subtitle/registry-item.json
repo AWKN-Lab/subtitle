@@ -1,0 +1,8 @@
+{
+  "name": "film-subtitle",
+  "version": "1.0.0",
+  "type": "template",
+  "description": "电影字幕模板 - 经典黄字黑边风格，适合影视作品和短片",
+  "author": "AWKN LAB",
+  "tags": ["film", "cinema", "classic"]
+}

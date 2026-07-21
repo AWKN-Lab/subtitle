@@ -1,0 +1,159 @@
+version: '3.8'
+
+services:
+  # ==================== 前端 ====================
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - subtitle-network
+
+  # ==================== 后端 ====================
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/subtitle
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-in-production}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - EMAIL_FROM=${EMAIL_FROM}
+      - WHISPER_API_URL=http://whisper-api:19002
+      - BACKEND_API_URL=http://backend-api:19003
+      - TRANSLATE_API_URL=http://translate-api:19004
+      - TTS_API_URL=http://tts-api:19005
+      - SPEAKER_API_URL=http://speaker-api:19006
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - db
+      - redis
+    networks:
+      - subtitle-network
+
+  # ==================== Celery Worker ====================
+  celery-worker:
+    build: ./backend
+    command: celery -A app.tasks.celery_tasks worker -l info
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/subtitle
+      - REDIS_URL=redis://redis:6379/0
+      - WHISPER_API_URL=http://whisper-api:19002
+      - BACKEND_API_URL=http://backend-api:19003
+      - TRANSLATE_API_URL=http://translate-api:19004
+      - TTS_API_URL=http://tts-api:19005
+      - SPEAKER_API_URL=http://speaker-api:19006
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - db
+      - redis
+    networks:
+      - subtitle-network
+
+  # ==================== 数据库 ====================
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=subtitle
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - subtitle-network
+
+  # ==================== Redis ====================
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redisdata:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - subtitle-network
+
+  # ==================== Python 服务 ====================
+  # 注意：这些服务需要从桌面版复制或重新构建
+  
+  whisper-api:
+    build: ./services/whisper_api
+    ports:
+      - "19002:19002"
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - subtitle-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  backend-api:
+    build: ./services/backend_api
+    ports:
+      - "19003:19003"
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - subtitle-network
+
+  translate-api:
+    build: ./services/translate_api
+    ports:
+      - "19004:19004"
+    networks:
+      - subtitle-network
+
+  tts-api:
+    build: ./services/tts_api
+    ports:
+      - "19005:19005"
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - subtitle-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  speaker-api:
+    build: ./services/speaker_api
+    ports:
+      - "19006:19006"
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - subtitle-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  uploads:
+  pgdata:
+  redisdata:
+
+networks:
+  subtitle-network:
+    driver: bridge

@@ -1,0 +1,8 @@
+{
+  "name": "news-broadcast",
+  "version": "1.0.0",
+  "type": "template",
+  "description": "新闻播报字幕模板 - 白底黑字底部居中，适合正式新闻播报视频",
+  "author": "AWKN LAB",
+  "tags": ["news", "broadcast", "formal"]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1",
+  "name": "zhiying-subtitle-agent",
+  "display_name": "智影字幕通 Agent",
+  "version": "0.1.0",
+  "product_version": "1.4-planning",
+  "description": "通过本地 MCP Adapter 操作智影字幕通项目、字幕任务与导出结果。",
+  "transport": {
+    "type": "mcp",
+    "scope": "local-only",
+    "authentication": "runtime-session"
+  },
+  "skills": [
+    "import",
+    "transcription",
+    "caption-edit",
+    "translation",
+    "export",
+    "verification",
+    "known-errors"
+  ],
+  "license": "Proprietary"
+}

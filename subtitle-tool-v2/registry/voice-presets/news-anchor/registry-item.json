@@ -1,0 +1,8 @@
+{
+  "name": "news-anchor",
+  "version": "1.0.0",
+  "type": "voice-preset",
+  "description": "新闻主播声音 - 男声标准普通话播报风格",
+  "author": "AWKN LAB",
+  "tags": ["news", "male", "zh-CN", "professional"]
+}

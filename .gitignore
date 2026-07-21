@@ -1,0 +1,118 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 大文件 - 模型（注释恢复，防止再推大文件）
+*.safetensors
+*.bin
+*.pth
+*.pt
+*.onnx
+*.pb
+*.h5
+*.keras
+*.argosmodel
+*.tgz
+*.tar.gz
+
+# 视频字幕特定（排除大目录，保留项目结构）
+index-tts-250908/
+jianyin_agent_extracted/
+开源项目/
+subtitle-tool-v2/node_modules/
+web-version/frontend/node_modules/
+
+# 日志
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.tmp/
+.temp/
+nul
+
+# 上传文件
+.uploads/
+output/
+
+# 测试文件
+test_*.py
+test_*.txt
+test_*.mp4
+test_*.wav
+test_*.aac
+*.png
+*.jpg
+*.jpeg
+
+# 数据库
+*.db
+*.sqlite
+
+# 备份
+*.bak
+*.backup
+
+# 临时目录
+life-choice-download/
+AWKN-LAB-download/
+AWKN-LAB-delete-temp/
+subtitle-temp/
+openclaw/
+
+# Installer runtime staging output
+subtitle-tool-v2/runtime-bundle/
+
+# 部署密钥（保护私钥，禁止入库）
+.ssh/
+*.pem
+*.key

@@ -1,0 +1,8 @@
+{
+  "name": "anime-character",
+  "version": "1.0.0",
+  "type": "voice-preset",
+  "description": "动画角色声音 - GPT-SoVITS克隆声音(芙宁娜/胡桃)，适合动漫二创配音",
+  "author": "AWKN LAB",
+  "tags": ["anime", "female", "zh-CN", "clone"]
+}

@@ -464,3 +464,15 @@ data: {"id": 2, "status": "processing", "text": "..."}
 | 常规 API | 100 请求/分钟 |
 | 认证端点 | 20 请求/分钟 |
 | 大文件上传 | 10 请求/分钟 |
+
+## 独立时间适配服务：字幕批处理
+
+`subtitle-tool-v2/time_sync.py` 的 `POST /adapt-timing` 从请求体的 `segments` 读取字幕。空列表返回 HTTP 200、`success: true` 和空结果；非空列表按输入顺序送入现有时间适配器。缺少 `segments` 或字幕缺少 `duration` 仍由请求模型返回 HTTP 422。本变更不新增桌面入口，不改变时长、文本压缩或供应商选择规则。
+
+在已装项目依赖的环境，从 `subtitle-tool-v2` 目录执行：
+
+```sh
+python -m unittest discover -s tests -p test_time_sync_api.py -v
+```
+
+八项离线服务用例覆盖空列表、单条、批量、超长字幕、两种无效输入、时长预览和服务信息。相同用例在基线 `88b9912` 上四项合规请求返回 500，修复后八项通过。测试通过 ASGI 调用实际路由，不调用在线模型；不代替 Windows 安装或桌面联调验收。

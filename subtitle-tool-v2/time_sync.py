@@ -375,7 +375,7 @@ async def adapt_timing(req: AdaptTimingRequest):
     try:
         provider = llm_config.get_available_provider()
 
-        if not segments:
+        if not req.segments:
             return AdaptTimingResponse(success=True, segments=[], provider=provider or "none")
 
         # 转换输入格式

@@ -43,7 +43,7 @@ def sanitize_filename(filename: str) -> str:
     return base_name if base_name else "unnamed"
 
 
-def validate_path_within_base(path_str: str, base_dir: Path) -> Path:
+def validate_path_within_base(path_str: str, base_dir: Path, *other_dirs: Path) -> Path:
     """
     验证路径是否在允许的基目录内，防止路径遍历攻击
     """
@@ -53,15 +53,14 @@ def validate_path_within_base(path_str: str, base_dir: Path) -> Path:
     try:
         # 解析路径
         target_path = Path(path_str).resolve()
-        base_path = base_dir.resolve()
-        
-        # 确保目标路径在基目录内
-        if not str(target_path).startswith(str(base_path)):
-            raise HTTPException(status_code=400, detail="非法路径：路径超出允许范围")
-        
-        return target_path
-    except Exception as e:
+        within_base = any(
+            target_path.is_relative_to(directory.resolve()) for directory in (base_dir, *other_dirs)
+        )
+    except (OSError, RuntimeError, ValueError) as e:
         raise HTTPException(status_code=400, detail=f"路径验证失败: {str(e)}")
+    if not within_base:
+        raise HTTPException(status_code=400, detail="非法路径：路径超出允许范围")
+    return target_path
 
 # 配置
 PORT = 19003
@@ -681,20 +680,11 @@ async def burn_subtitles(request: BurnSubtitlesRequest):
             raise HTTPException(status_code=400, detail="缺少必要参数")
 
         # 验证视频路径安全
-        video_file = validate_path_within_base(request.video_path, UPLOAD_DIR)
-        if not video_file.exists():
-            # 也允许 output 目录
-            video_file = validate_path_within_base(request.video_path, OUTPUT_DIR)
+        video_file = validate_path_within_base(request.video_path, UPLOAD_DIR, OUTPUT_DIR)
+        if not video_file.is_file():
+            raise HTTPException(status_code=404, detail="视频文件不存在")
         
         print(f"[烧录字幕] 开始处理视频：{video_file}")
-
-        # 保存字幕文件（SRT 格式）
-        file_id = str(uuid.uuid4())
-        subtitle_path = UPLOAD_DIR / f"burn_{file_id}.srt"
-        with open(subtitle_path, "w", encoding="utf-8") as f:
-            f.write(request.subtitle_content)
-
-        print(f"[烧录字幕] 字幕已保存：{subtitle_path}")
 
         # 生成输出文件路径（如果未指定）
         if not request.output_path:
@@ -705,6 +695,14 @@ async def burn_subtitles(request: BurnSubtitlesRequest):
             # 验证输出路径安全
             output_file = validate_path_within_base(request.output_path, OUTPUT_DIR)
             output_path = str(output_file)
+
+        # 保存字幕文件（SRT 格式）
+        file_id = str(uuid.uuid4())
+        subtitle_path = UPLOAD_DIR / f"burn_{file_id}.srt"
+        with open(subtitle_path, "w", encoding="utf-8") as f:
+            f.write(request.subtitle_content)
+
+        print(f"[烧录字幕] 字幕已保存：{subtitle_path}")
 
         # 调用 FFmpeg 烧录字幕
         # -vf subtitles 烧录 ASS/SRT 字幕到视频
@@ -755,6 +753,8 @@ async def burn_subtitles(request: BurnSubtitlesRequest):
     except subprocess.TimeoutExpired:
         print("[烧录字幕] 超时错误")
         raise HTTPException(status_code=500, detail="视频处理超时，请检查视频文件")
+    except HTTPException:
+        raise
     except Exception as e:
         print(f"[烧录字幕] 错误：{e}")
         raise HTTPException(status_code=500, detail=str(e))
